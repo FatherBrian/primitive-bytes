@@ -189,7 +189,10 @@ servers:
 
         - troubleshooting -- errors, "how to fix" (NOT for conceptual/feature questions)
 
-        - amplify_docs -- Amplify (+ language)
+        - amplify_docs -- Amplify, latest version (docs.aws.amazon.com/amplify)
+
+        - amplify_gen2_docs -- Amplify Gen 2 apps (+ framework: React, Next.js, Angular, Vue, Flutter,
+        Swift, Android)
 
         - cdk_docs -- CDK concepts/guides
 
@@ -216,7 +219,8 @@ servers:
             type: string
           topics:
             description: 'Up to 3 from: reference_documentation, current_awareness, troubleshooting, amplify_docs,
-              cdk_docs, cdk_constructs, cloudformation, agent_skills, strands_docs, general. Default ["general"].'
+              amplify_gen2_docs, cdk_docs, cdk_constructs, cloudformation, agent_skills, strands_docs,
+              general. Default ["general"].'
             items:
               description: topic name
               type: string
@@ -224,7 +228,7 @@ servers:
         required:
         - search_phrase
         type: object
-      sha256: sha256:246ec034674e0477e567249452bbbd0e1cf48410c0cfa20f0ba58247d6be09dd
+      sha256: sha256:3b0866738133ad13883a2e510f5683b1afdb767fd849c2703e484f95c521fe58
   cloudflare-docs:
     migrate_pages_to_workers_guide:
       annotations:
