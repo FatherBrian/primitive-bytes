@@ -1,5 +1,23 @@
 [
  {
+  "at": "2026-12-03T11:29:04Z",
+  "server": "huggingface",
+  "tool": "hf_whoami",
+  "kind": "changed",
+  "diff": "--- reef.lock\n+++ server\n@@ -77,6 +77,7 @@\n                             - dataset\n                             - space\n                             - bucket\n+                            - container\n                             - kernel\n                             - collection\n                             - org\n@@ -163,6 +164,7 @@\n                     - dataset\n                     - space\n                     - bucket\n+                    - container\n                     - kernel\n                     - org\n                     type: string\n",
+  "before": "Inspect the current Hugging Face authentication context, including the account, visible organization memberships, and credential access details. Read-only and never returns credential values.",
+  "after": "Inspect the current Hugging Face authentication context, including the account, visible organization memberships, and credential access details. Read-only and never returns credential values."
+ },
+ {
+  "at": "2026-12-03T11:29:04Z",
+  "server": "huggingface",
+  "tool": "hub_repo_search",
+  "kind": "removed",
+  "diff": "",
+  "before": "Search and list Hugging Face models, datasets and Spaces (sort by downloads, likes, trending) with a shared query interface. You can target models, datasets, spaces, or aggregate across multiple repo types in one call. Include links to repositories in your response.",
+  "after": null
+ },
+ {
   "at": "2026-12-02T06:51:23Z",
   "server": "aws-knowledge",
   "tool": "aws___search_documentation",

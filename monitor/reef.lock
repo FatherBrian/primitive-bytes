@@ -1791,6 +1791,7 @@ servers:
                                   - dataset
                                   - space
                                   - bucket
+                                  - container
                                   - kernel
                                   - collection
                                   - org
@@ -1877,6 +1878,7 @@ servers:
                           - dataset
                           - space
                           - bucket
+                          - container
                           - kernel
                           - org
                           type: string
@@ -2113,7 +2115,7 @@ servers:
           - guidance
           type: object
         type: object
-      sha256: sha256:1fcef742a5e3b401860fa1ca357efe4460d2646ce2c6400dbe00495c32a63814
+      sha256: sha256:28cc86cc8784d809bc96b40d4f4584a1f798454e9bf88000c74ad0271cf4c96f
       title: Hugging Face User Info
     hub_repo_details:
       annotations:
@@ -2178,65 +2180,6 @@ servers:
         type: object
       sha256: sha256:357a1e3eb848c75eed784dc9887cb4404bc5833e1e7ee4cb2c14633d1e573c27
       title: Hub Repository Details
-    hub_repo_search:
-      annotations:
-        destructiveHint: false
-        idempotentHint: false
-        openWorldHint: true
-        readOnlyHint: true
-        title: Repo Search
-      description: Search and list Hugging Face models, datasets and Spaces (sort by downloads, likes,
-        trending) with a shared query interface. You can target models, datasets, spaces, or aggregate
-        across multiple repo types in one call. Include links to repositories in your response.
-      inputSchema:
-        $schema: https://json-schema.org/draft/2020-12/schema
-        properties:
-          author:
-            description: Organization or user namespace to filter by (e.g. 'google', 'meta-llama', 'huggingface').
-            type: string
-          filters:
-            description: Optional hub filter tags. Applied to each selected repo type (e.g. ["text-generation"],
-              ["language:en"], ["mcp-server"]).
-            items:
-              type: string
-            type: array
-          limit:
-            default: 20
-            description: Maximum number of results to return per selected repo type
-            maximum: 100
-            minimum: 1
-            type: number
-          query:
-            description: Search term. Leave blank and specify sort + limit to browse trending or recent
-              repositories.
-            type: string
-          repo_types:
-            default:
-            - model
-            - dataset
-            description: Repository types to search. Defaults to ["model", "dataset"]. space uses keyword
-              search via /api/spaces.
-            items:
-              enum:
-              - model
-              - dataset
-              - space
-              type: string
-            maxItems: 3
-            minItems: 1
-            type: array
-          sort:
-            description: 'Sort order (descending): trendingScore, downloads, likes, createdAt, lastModified'
-            enum:
-            - trendingScore
-            - downloads
-            - likes
-            - createdAt
-            - lastModified
-            type: string
-        type: object
-      sha256: sha256:9b187727b371c7f80502892d14e8f797603ed930bed1d57b2b755fb5ddfb865f
-      title: Repo Search
   memory:
     add_observations:
       annotations:
