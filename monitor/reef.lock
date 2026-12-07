@@ -297,8 +297,11 @@ servers:
         idempotentHint: true
         openWorldHint: true
         readOnlyHint: true
-      description: 'Retrieves and queries up-to-date documentation and code examples from Context7 for
-        any programming library or framework.
+      description: 'Use this whenever you write code that uses a library, framework, SDK, API, CLI tool,
+        or cloud service, or answer a question about one, even when you are confident: your training data
+        can be out of date. Skip it for general concepts, edits that use only the library APIs already
+        in the user''s code, and docs the user pasted. Retrieves up-to-date documentation and code examples
+        from Context7.
 
 
         You must call ''Resolve Context7 Library ID'' tool first to obtain the exact Context7-compatible
@@ -349,7 +352,7 @@ servers:
         - libraryId
         - query
         type: object
-      sha256: sha256:5c7da23d43d9c775e208a1214e11efd0c5c4361a008f097b93fb1e7ef6334f75
+      sha256: sha256:04cf902cd41406fcb87155b3480a09c7305d71cc4826744471e396ff7b03d30c
       title: Query Documentation
     resolve-library-id:
       annotations:
@@ -357,8 +360,8 @@ servers:
         idempotentHint: true
         openWorldHint: true
         readOnlyHint: true
-      description: 'Resolves a package/product name to a Context7-compatible library ID and returns matching
-        libraries.
+      description: 'Call this first for a question about a library, SDK, API, or CLI tool, unless the
+        user pasted its docs. Returns library IDs.
 
 
         You MUST call this function before ''Query Documentation'' tool to obtain a valid Context7-compatible
@@ -436,7 +439,7 @@ servers:
         - query
         - libraryName
         type: object
-      sha256: sha256:6f7a15e680fe359b3a17a0830e4e50a1fa3e72036f35b426ab261d17843cb365
+      sha256: sha256:b8a5969cce17f25328affb8a1f0e4b92e391cec8b338e3478fb814b0e8d1f145
       title: Resolve Context7 Library ID
   deepwiki:
     ask_wiki_question:
