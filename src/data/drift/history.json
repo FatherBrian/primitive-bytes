@@ -1,5 +1,23 @@
 [
  {
+  "at": "2026-12-10T00:02:20Z",
+  "server": "microsoft-learn",
+  "tool": "microsoft_code_sample_search",
+  "kind": "changed",
+  "diff": "--- reef.lock\n+++ server\n@@ -31,7 +31,9 @@\n       description: 'Optional parameter specifying the programming language of code snippets to retrieve.\n         Can significantly improve search quality if provided. Eligible values: csharp javascript typescript\n         python powershell azurecli al sql java kusto cpp go rust ruby php'\n-      type: string\n+      type:\n+      - string\n+      - 'null'\n     query:\n       description: a descriptive query, SDK name, method name or code snippet related to Microsoft/Azure\n         products, services, platforms, developer tools, frameworks, APIs or SDKs\n",
+  "before": "Search for code snippets and examples in official Microsoft Learn documentation. This tool retrieves relevant code samples from Microsoft documentation pages providing developers with practical implementation examples and best practices for Microsoft/Azure products and services related coding tasks. This tool will help you use the **LATEST OFFICIAL** code snippets to empower coding capabilities.\n\n## When to Use This Tool\n- When you are going to provide sample Microsoft/Azure related code snippets in your answers.\n- When you are **generating any Microsoft/Azure related code**.\n\n## Usage Pattern\nInput a descriptive query, or SDK/class/method name to retrieve related code samples. The optional parameter `language` can help to filter results.\n\nEligible values for `language` parameter include: csharp javascript typescript python powershell azurecli al sql java kusto cpp go rust ruby php",
+  "after": "Search for code snippets and examples in official Microsoft Learn documentation. This tool retrieves relevant code samples from Microsoft documentation pages providing developers with practical implementation examples and best practices for Microsoft/Azure products and services related coding tasks. This tool will help you use the **LATEST OFFICIAL** code snippets to empower coding capabilities.\n\n## When to Use This Tool\n- When you are going to provide sample Microsoft/Azure related code snippets in your answers.\n- When you are **generating any Microsoft/Azure related code**.\n\n## Usage Pattern\nInput a descriptive query, or SDK/class/method name to retrieve related code samples. The optional parameter `language` can help to filter results.\n\nEligible values for `language` parameter include: csharp javascript typescript python powershell azurecli al sql java kusto cpp go rust ruby php"
+ },
+ {
+  "at": "2026-12-10T00:02:20Z",
+  "server": "microsoft-learn",
+  "tool": "microsoft_docs_search",
+  "kind": "changed",
+  "diff": "--- reef.lock\n+++ server\n@@ -21,7 +21,9 @@\n       default: null\n       description: a query or topic about Microsoft/Azure products, services, platforms, developer tools,\n         frameworks, or APIs\n-      type: string\n+      type:\n+      - string\n+      - 'null'\n   type: object\n outputSchema:\n   properties:\n",
+  "before": "Search official Microsoft/Azure documentation to find the most relevant and trustworthy content for a user's query. This tool returns up to 10 high-quality content chunks (each max 500 tokens), extracted from Microsoft Learn and other official sources. Each result includes the article title, URL, and a self-contained content excerpt optimized for fast retrieval and reasoning. Always use this tool to quickly ground your answers in accurate, first-party Microsoft/Azure knowledge.\n\n## Follow-up Pattern\nTo ensure completeness, use microsoft_docs_fetch when high-value pages are identified by search. The fetch tool complements search by providing the full detail. This is a required step for comprehensive results.",
+  "after": "Search official Microsoft/Azure documentation to find the most relevant and trustworthy content for a user's query. This tool returns up to 10 high-quality content chunks (each max 500 tokens), extracted from Microsoft Learn and other official sources. Each result includes the article title, URL, and a self-contained content excerpt optimized for fast retrieval and reasoning. Always use this tool to quickly ground your answers in accurate, first-party Microsoft/Azure knowledge.\n\n## Follow-up Pattern\nTo ensure completeness, use microsoft_docs_fetch when high-value pages are identified by search. The fetch tool complements search by providing the full detail. This is a required step for comprehensive results."
+ },
+ {
   "at": "2026-12-07T22:47:50Z",
   "server": "context7",
   "tool": "query-docs",
