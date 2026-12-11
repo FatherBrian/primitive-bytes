@@ -1,5 +1,41 @@
 [
  {
+  "at": "2026-12-11T02:34:19Z",
+  "server": "playwright",
+  "tool": "browser_console_messages",
+  "kind": "changed",
+  "diff": "--- reef.lock\n+++ server\n@@ -3,7 +3,7 @@\n   openWorldHint: true\n   readOnlyHint: true\n   title: Get console messages\n-description: Returns all console messages\n+description: Returns all console messages of the page and of its service workers\n inputSchema:\n   $schema: https://json-schema.org/draft/2020-12/schema\n   additionalProperties: false\n",
+  "before": "Returns all console messages",
+  "after": "Returns all console messages of the page and of its service workers"
+ },
+ {
+  "at": "2026-12-11T02:34:19Z",
+  "server": "playwright",
+  "tool": "browser_evaluate",
+  "kind": "changed",
+  "diff": "--- reef.lock\n+++ server\n@@ -15,6 +15,15 @@\n       description: File name to save the result to. Relative file names are resolved against the workspace\n         root. If not provided, result is returned as text.\n       type: string\n+    format:\n+      description: 'Result format: \"json\" uses JSON.stringify, \"string\" uses String, and \"default\" (the\n+        default) uses JSON for JSON-compatible values and JavaScript inspection otherwise. Applies to\n+        both inline and file results, regardless of filename extension.'\n+      enum:\n+      - json\n+      - string\n+      - default\n+      type: string\n     function:\n       description: () => { /* code */ } or (element) => { /* code */ } when element is provided\n       type: string\n",
+  "before": "Evaluate JavaScript expression on page or element",
+  "after": "Evaluate JavaScript expression on page or element"
+ },
+ {
+  "at": "2026-12-11T02:34:19Z",
+  "server": "playwright",
+  "tool": "browser_network_requests",
+  "kind": "changed",
+  "diff": "--- reef.lock\n+++ server\n@@ -3,8 +3,8 @@\n   openWorldHint: true\n   readOnlyHint: true\n   title: List network requests\n-description: Returns a numbered list of network requests since loading the page. Use browser_network_request\n-  with the number to get full details.\n+description: Returns a numbered list of network requests of the page and of its service workers since\n+  loading the page. Use browser_network_request with the number to get full details.\n inputSchema:\n   $schema: https://json-schema.org/draft/2020-12/schema\n   additionalProperties: false\n",
+  "before": "Returns a numbered list of network requests since loading the page. Use browser_network_request with the number to get full details.",
+  "after": "Returns a numbered list of network requests of the page and of its service workers since loading the page. Use browser_network_request with the number to get full details."
+ },
+ {
+  "at": "2026-12-11T02:34:19Z",
+  "server": "playwright",
+  "tool": "browser_take_screenshot",
+  "kind": "changed",
+  "diff": "--- reef.lock\n+++ server\n@@ -20,6 +20,10 @@\n     fullPage:\n       description: When true, takes a screenshot of the full scrollable page, instead of the currently\n         visible viewport. Cannot be used with element screenshots.\n+      type: boolean\n+    omitBackground:\n+      description: When true, hides the default white background, so that png and webp screenshots can\n+        be transparent. Does not remove CSS backgrounds. Not applicable to jpeg. Not supported in Firefox.\n       type: boolean\n     scale:\n       default: css\n",
+  "before": "Take a screenshot of the current page. Use browser_snapshot for actions by default. With the vision capability enabled, use screenshot coordinates with the coordinate-based mouse tools for elements not exposed in the accessibility snapshot.",
+  "after": "Take a screenshot of the current page. Use browser_snapshot for actions by default. With the vision capability enabled, use screenshot coordinates with the coordinate-based mouse tools for elements not exposed in the accessibility snapshot."
+ },
+ {
   "at": "2026-12-10T00:02:20Z",
   "server": "microsoft-learn",
   "tool": "microsoft_code_sample_search",

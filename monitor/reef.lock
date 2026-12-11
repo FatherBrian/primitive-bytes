@@ -2921,7 +2921,7 @@ servers:
         openWorldHint: true
         readOnlyHint: true
         title: Get console messages
-      description: Returns all console messages
+      description: Returns all console messages of the page and of its service workers
       inputSchema:
         $schema: https://json-schema.org/draft/2020-12/schema
         additionalProperties: false
@@ -2947,7 +2947,7 @@ servers:
         required:
         - level
         type: object
-      sha256: sha256:500090fc6abf785f049773addaed3da0acc975a19800c105b6f2b0eb58cde5af
+      sha256: sha256:398fdd4a87d581239155defe0df6bb905590f2d6afd0ffdb3c05afc6a6bd70b1
     browser_drag:
       annotations:
         destructiveHint: true
@@ -3087,6 +3087,15 @@ servers:
             description: File name to save the result to. Relative file names are resolved against the
               workspace root. If not provided, result is returned as text.
             type: string
+          format:
+            description: 'Result format: "json" uses JSON.stringify, "string" uses String, and "default"
+              (the default) uses JSON for JSON-compatible values and JavaScript inspection otherwise.
+              Applies to both inline and file results, regardless of filename extension.'
+            enum:
+            - json
+            - string
+            - default
+            type: string
           function:
             description: () => { /* code */ } or (element) => { /* code */ } when element is provided
             type: string
@@ -3096,7 +3105,7 @@ servers:
         required:
         - function
         type: object
-      sha256: sha256:0aa73e76df7718fa05e62f0208b86808f65cec485a236ddf72337fc0eba9b4bc
+      sha256: sha256:e93dd724225c359bb465d0c1a29ee93c4e81a2562b23284cdde8eb0f82776ca8
     browser_file_upload:
       annotations:
         destructiveHint: true
@@ -3313,8 +3322,8 @@ servers:
         openWorldHint: true
         readOnlyHint: true
         title: List network requests
-      description: Returns a numbered list of network requests since loading the page. Use browser_network_request
-        with the number to get full details.
+      description: Returns a numbered list of network requests of the page and of its service workers
+        since loading the page. Use browser_network_request with the number to get full details.
       inputSchema:
         $schema: https://json-schema.org/draft/2020-12/schema
         additionalProperties: false
@@ -3338,7 +3347,7 @@ servers:
         required:
         - static
         type: object
-      sha256: sha256:650acc5dee94e9d491471f013be3f44e7bc8894aca0b618d9229c0ba24e28b41
+      sha256: sha256:d8038b433876e374df2aec86b93a5854cc79e89f936169b6a1b4c5d326541882
     browser_press_key:
       annotations:
         destructiveHint: true
@@ -3519,6 +3528,11 @@ servers:
             description: When true, takes a screenshot of the full scrollable page, instead of the currently
               visible viewport. Cannot be used with element screenshots.
             type: boolean
+          omitBackground:
+            description: When true, hides the default white background, so that png and webp screenshots
+              can be transparent. Does not remove CSS backgrounds. Not applicable to jpeg. Not supported
+              in Firefox.
+            type: boolean
           scale:
             default: css
             description: Image resolution scale. "css" produces a screenshot sized in CSS pixels (smaller,
@@ -3542,7 +3556,7 @@ servers:
         required:
         - scale
         type: object
-      sha256: sha256:56f68d37e9bc396f873d265ee66ac3fc11fda8772bc645bf80154a3aec5518fb
+      sha256: sha256:7a83a95338d30e1ff78cb38958ab3c6ee0077bdf96ef1a529eb626f62a7c894d
     browser_type:
       annotations:
         destructiveHint: true
