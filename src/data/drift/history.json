@@ -1,5 +1,14 @@
 [
  {
+  "at": "2026-12-18T15:44:02Z",
+  "server": "playwright",
+  "tool": "browser_network_requests",
+  "kind": "changed",
+  "diff": "--- reef.lock\n+++ server\n@@ -3,15 +3,15 @@\n   openWorldHint: true\n   readOnlyHint: true\n   title: List network requests\n-description: Returns a numbered list of network requests of the page and of its service workers since\n-  loading the page. Use browser_network_request with the number to get full details.\n+description: Returns a numbered list of up to 1000 most recent network requests of the page and of its\n+  service workers since loading the page. Use browser_network_request with the number to get full details.\n inputSchema:\n   $schema: https://json-schema.org/draft/2020-12/schema\n   additionalProperties: false\n   properties:\n     all:\n-      description: Return all network requests since the beginning of the session, not just since the\n-        last navigation. Defaults to false.\n+      description: Include retained network requests from earlier navigations, not just since the last\n+        navigation. Defaults to false.\n       type: boolean\n     filename:\n       description: File name to save the network requests to. Relative file names are resolved against\n",
+  "before": "Returns a numbered list of network requests of the page and of its service workers since loading the page. Use browser_network_request with the number to get full details.",
+  "after": "Returns a numbered list of up to 1000 most recent network requests of the page and of its service workers since loading the page. Use browser_network_request with the number to get full details."
+ },
+ {
   "at": "2026-12-16T04:17:53Z",
   "server": "microsoft-learn",
   "tool": "microsoft_code_sample_search",

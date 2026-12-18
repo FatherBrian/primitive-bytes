@@ -3318,15 +3318,16 @@ servers:
         openWorldHint: true
         readOnlyHint: true
         title: List network requests
-      description: Returns a numbered list of network requests of the page and of its service workers
-        since loading the page. Use browser_network_request with the number to get full details.
+      description: Returns a numbered list of up to 1000 most recent network requests of the page and
+        of its service workers since loading the page. Use browser_network_request with the number to
+        get full details.
       inputSchema:
         $schema: https://json-schema.org/draft/2020-12/schema
         additionalProperties: false
         properties:
           all:
-            description: Return all network requests since the beginning of the session, not just since
-              the last navigation. Defaults to false.
+            description: Include retained network requests from earlier navigations, not just since the
+              last navigation. Defaults to false.
             type: boolean
           filename:
             description: File name to save the network requests to. Relative file names are resolved against
@@ -3343,7 +3344,7 @@ servers:
         required:
         - static
         type: object
-      sha256: sha256:d8038b433876e374df2aec86b93a5854cc79e89f936169b6a1b4c5d326541882
+      sha256: sha256:d60762e87ef42ef6df408ecd8b2ac87a3bf87b4a432efef82c922cf5ad693337
     browser_press_key:
       annotations:
         destructiveHint: true
