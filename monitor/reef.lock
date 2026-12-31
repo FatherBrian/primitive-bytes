@@ -298,10 +298,12 @@ servers:
         openWorldHint: true
         readOnlyHint: true
       description: 'Use this whenever you write code that uses a library, framework, SDK, API, CLI tool,
-        or cloud service, or answer a question about one, even when you are confident: your training data
-        can be out of date. Skip it for general concepts, edits that use only the library APIs already
-        in the user''s code, and docs the user pasted. Retrieves up-to-date documentation and code examples
-        from Context7.
+        app, server, or cloud service, or answer a question about one, and before you search the web or
+        open a docs site or repository: your training data can be out of date. Skip it for everyday use
+        of a well-known library that you would not look up anywhere, general concepts, edits that use
+        only the library APIs already in the user''s code, and docs the user pasted. Retrieves up-to-date
+        documentation and code examples for code libraries, and also for apps, self-hosted servers, developer
+        tools, AI agents, REST APIs, and small or new projects.
 
 
         You must call ''Resolve Context7 Library ID'' tool first to obtain the exact Context7-compatible
@@ -352,7 +354,7 @@ servers:
         - libraryId
         - query
         type: object
-      sha256: sha256:04cf902cd41406fcb87155b3480a09c7305d71cc4826744471e396ff7b03d30c
+      sha256: sha256:2fd77c3b89ce09cefc0db8cb3020f1699b400626517ed023bc4915c8eea5b3a9
       title: Query Documentation
     resolve-library-id:
       annotations:
@@ -360,8 +362,8 @@ servers:
         idempotentHint: true
         openWorldHint: true
         readOnlyHint: true
-      description: 'Call this first for a question about a library, SDK, API, or CLI tool, unless the
-        user pasted its docs. Returns library IDs.
+      description: 'Finds the Context7 ID of a library, app, developer tool, server, or API. Call it before
+        query-docs and before any web tool.
 
 
         You MUST call this function before ''Query Documentation'' tool to obtain a valid Context7-compatible
@@ -439,7 +441,7 @@ servers:
         - query
         - libraryName
         type: object
-      sha256: sha256:b8a5969cce17f25328affb8a1f0e4b92e391cec8b338e3478fb814b0e8d1f145
+      sha256: sha256:6fe260508a7c6356cd474ca9a06a8d85d387846b62afbfdcbe43622db31b4579
       title: Resolve Context7 Library ID
   deepwiki:
     ask_wiki_question:
